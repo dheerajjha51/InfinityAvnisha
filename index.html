@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital One | Nexus Secure Portal</title>
+  <link rel="icon" href="https://www.capitalone.com/assets/icons/favicon.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <style>
+    :root {
+      --brand-navy: #004879;
+      --brand-mid: #003057;
+      --brand-accent: #00a4e4;
+      --brand-red: #d92e2e;
+      --base-bg: #f5f8fc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      background: radial-gradient(circle at 12% 20%, rgba(0, 164, 228, 0.14), transparent 42%),
+                  radial-gradient(circle at 90% 8%, rgba(217, 46, 46, 0.08), transparent 30%),
+                  radial-gradient(circle at 80% 80%, rgba(0, 72, 121, 0.16), transparent 42%),
+                  var(--base-bg);
+      overflow: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(0, 72, 121, 0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 72, 121, 0.06) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at center, black 50%, transparent 100%);
+    }
+
+    .pulse-orb {
+      position: fixed;
+      inset: auto;
+      width: 28rem;
+      height: 28rem;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.4;
+      z-index: 0;
+      pointer-events: none;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .pulse-orb.left { left: -7rem; bottom: -8rem; background: rgba(0, 164, 228, 0.45); }
+    .pulse-orb.right { right: -7rem; top: -8rem; background: rgba(0, 72, 121, 0.35); animation-duration: 18s; }
+
+    @keyframes drift {
+      0% { transform: translateY(0) translateX(0) scale(1); }
+      100% { transform: translateY(-26px) translateX(24px) scale(1.08); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 10;
+      width: min(1200px, 100% - 2rem);
+      margin: 1rem auto;
+      min-height: calc(100vh - 2rem);
+      border: 1px solid rgba(0, 72, 121, 0.12);
+      border-radius: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(115deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.66));
+      box-shadow: 0 30px 80px rgba(0, 48, 87, 0.18);
+    }
+
+    .brand-side {
+      padding: clamp(1.5rem, 3vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(0, 72, 121, 0.12);
+      background: linear-gradient(130deg, rgba(255,255,255,0.1), rgba(0,72,121,0.03));
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .chip {
+      border: 1px solid rgba(0, 72, 121, 0.15);
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 9999px;
+      padding: 0.45rem 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: rgba(0, 72, 121, 0.85);
+    }
+
+    .data-feed {
+      border: 1px solid rgba(0, 72, 121, 0.12);
+      background: rgba(248, 250, 252, 0.65);
+      border-radius: 16px;
+      padding: 1rem;
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .data-line {
+      font-size: 0.72rem;
+      line-height: 1.35;
+      color: rgba(0, 72, 121, 0.62);
+      white-space: nowrap;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .form-side {
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      width: min(440px, 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(0, 72, 121, 0.12);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(24px);
+      box-shadow: 0 20px 45px rgba(0, 72, 121, 0.15);
+      padding: 2rem 1.7rem;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--brand-accent), transparent);
+      opacity: .8;
+    }
+
+    .field {
+      margin-top: 1rem;
+      border: 1px solid rgba(0, 72, 121, 0.14);
+      border-radius: 14px;
+      background: rgba(255,255,255,0.72);
+      display: flex;
+      align-items: center;
+      transition: .25s ease;
+    }
+
+    .field:focus-within {
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 4px rgba(0, 164, 228, 0.13);
+      transform: translateY(-1px);
+    }
+
+    .field input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: .95rem .85rem;
+      font-size: .95rem;
+      outline: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .icon-wrap {
+      width: 42px;
+      display: grid;
+      place-items: center;
+      color: #64748b;
+      border-right: 1px solid rgba(0, 72, 121, 0.1);
+    }
+
+    .toggle-btn {
+      width: 42px;
+      height: 42px;
+      border: 0;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .submit {
+      margin-top: 1.25rem;
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: white;
+      background: linear-gradient(135deg, var(--brand-mid), var(--brand-navy));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .submit:hover { transform: translateY(-1px); }
+    .submit:disabled { opacity: .75; cursor: not-allowed; }
+
+    .loader {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,.9);
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 980px) {
+      body { overflow-y: auto; }
+      .shell {
+        grid-template-columns: 1fr;
+        margin: .75rem auto;
+        min-height: auto;
+      }
+      .brand-side { border-right: 0; border-bottom: 1px solid rgba(0, 72, 121, 0.12); }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="pulse-orb left"></div>
+  <div class="pulse-orb right"></div>
+
+  <main class="shell">
+    <section class="brand-side">
+      <div>
+        <img src="cmone.png" alt="Capital One logo" class="h-11 w-auto" />
+        <p class="mono text-xs text-slate-500 mt-6">NEXUS SECURE PORTAL • BUILD 24.2.7</p>
+
+        <h1 class="text-4xl lg:text-6xl font-extrabold text-[#003057] tracking-tight leading-[.95] mt-5">
+          Unified<br />
+          Risk Intelligence<br />
+          Access
+        </h1>
+
+        <p class="text-slate-600 mt-5 max-w-xl leading-relaxed">
+          Authenticate to access real-time fraud telemetry, encrypted enterprise messaging, and global transaction observability.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-2">
+          <span class="chip"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> AES-256 GCM</span>
+          <span class="chip"><i data-lucide="globe" class="w-3.5 h-3.5"></i> 42 ACTIVE REGIONS</span>
+          <span class="chip"><i data-lucide="cpu" class="w-3.5 h-3.5"></i> LATENCY 11MS</span>
+        </div>
+      </div>
+
+      <div class="data-feed" id="dataFeed" aria-live="polite"></div>
+    </section>
+
+    <section class="form-side">
+      <div class="card">
+        <div class="text-center mb-5">
+          <img src="cmone.png" alt="Capital One" class="h-14 mx-auto mb-4" />
+          <h2 class="text-2xl font-bold text-[#003057]">Identity Verification</h2>
+          <p class="text-sm text-slate-500">Use enterprise credentials to continue</p>
+        </div>
+
+        <form action="login.php" method="POST" id="loginForm">
+          <input type="hidden" name="step" value="login" />
+
+          <label class="text-xs uppercase tracking-wider text-slate-500 mono" for="username">Enterprise ID</label>
+          <div class="field">
+            <span class="icon-wrap"><i data-lucide="user" class="w-4 h-4"></i></span>
+            <input id="username" name="username" type="text" autocomplete="off" required placeholder="e.g. C1-842731" />
+          </div>
+
+          <label class="text-xs uppercase tracking-wider text-slate-500 mono mt-4 block" for="password">Access Key</label>
+          <div class="field">
+            <span class="icon-wrap"><i data-lucide="fingerprint" class="w-4 h-4"></i></span>
+            <input id="password" name="password" type="password" autocomplete="off" required placeholder="••••••••••" />
+            <button class="toggle-btn" id="togglePass" type="button" aria-label="Toggle password visibility">
+              <i data-lucide="eye-off" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <button class="submit" id="submitBtn" type="submit">
+            <span id="btnText">AUTHENTICATE</span>
+            <i id="btnIcon" data-lucide="arrow-right" class="w-4 h-4"></i>
+            <span id="btnLoader" class="loader"></span>
+          </button>
+        </form>
+
+        <p class="mono text-[10px] text-slate-500 mt-5 text-center">
+          UNAUTHORIZED ACCESS IS PROHIBITED • ALL SESSIONS MONITORED
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    const feed = document.getElementById('dataFeed');
+    const feedMessages = [
+      'Handshake protocol validated',
+      'Session policy sync: completed',
+      'Threat matrix: nominal',
+      'Node us-east-1a: active',
+      'Audit signature generated',
+      'Traffic integrity: 100%',
+      'Firewall profile 892 applied',
+      'Global relay path encrypted',
+      'Latency report: 11ms'
+    ];
+
+    const addFeedLine = () => {
+      const time = new Date().toLocaleTimeString('en-US', { hour12: false });
+      const msg = feedMessages[Math.floor(Math.random() * feedMessages.length)];
+      const line = document.createElement('div');
+      line.className = 'data-line';
+      line.textContent = `[${time}] ${msg}`;
+      line.style.opacity = '0';
+      feed.prepend(line);
+
+      anime({ targets: line, opacity: [0, 1], translateY: [-5, 0], duration: 420, easing: 'easeOutSine' });
+      while (feed.children.length > 8) {
+        feed.removeChild(feed.lastChild);
+      }
+    };
+
+    for (let i = 0; i < 5; i += 1) addFeedLine();
+    setInterval(addFeedLine, 1300);
+
+    const toggleBtn = document.getElementById('togglePass');
+    const password = document.getElementById('password');
+
+    toggleBtn.addEventListener('click', () => {
+      const nextType = password.type === 'password' ? 'text' : 'password';
+      password.type = nextType;
+      toggleBtn.innerHTML = `<i data-lucide="${nextType === 'password' ? 'eye-off' : 'eye'}" class="w-4 h-4"></i>`;
+      lucide.createIcons();
+      password.focus();
+    });
+
+    const form = document.getElementById('loginForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnIcon = document.getElementById('btnIcon');
+    const btnLoader = document.getElementById('btnLoader');
+
+    form.addEventListener('submit', () => {
+      submitBtn.disabled = true;
+      btnText.textContent = 'AUTHENTICATING...';
+      btnIcon.style.display = 'none';
+      btnLoader.style.display = 'inline-block';
+      anime({
+        targets: submitBtn,
+        background: ['linear-gradient(135deg, #003057, #004879)', 'linear-gradient(135deg, #004879, #00a4e4)'],
+        duration: 750,
+        direction: 'alternate',
+        loop: true,
+        easing: 'easeInOutQuad'
+      });
+    });
+  </script>
+</body>
+</html>
